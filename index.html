@@ -121,7 +121,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amb);border-colo
 <div class="body"><h3>Shoe Store</h3><ul><li>Trendy Sneakers</li><li>Leather Official Shoes</li><li>Everyday Sandals &amp; Slides</li><li>Sizes 37–45 Available</li></ul><button class="btn g" data-cat="shoes">[[icon:shoe]] Browse Shoes</button></div></article>
 </div></div></section>
 
-<section id="gallery" class="view"><div class="wrap"><h2>Gallery</h2><p class="lead">A peek at what we offer. Real photos coming soon.</p><div class="grid" id="gg"></div></div></section>
+<section id="gallery" class="view"><div class="wrap"><h2>Gallery</h2><p class="lead">Take a look at the cuts, meals, clothes and shoes waiting for you.</p><div class="grid" id="gg"></div></div></section>
 
 <section id="why" class="view"><div class="wrap"><h2>Why Customers Love Us</h2><p class="lead">Simple, fast and fairly priced.</p>
 <div class="feat"><div class="f"><div class="ic">[[icon:clock]]</div><h3>Save Time</h3><p>Get a fresh haircut, grab lunch, and shop for an outfit in a single stop.</p></div>
@@ -265,7 +265,7 @@ function btn(txt,cls,fn){var b=document.createElement("button");b.className=cls;
 function renderCat(){var c=CAT[cc],g=$("cgrid");$("ctt").textContent=c.t;$("cts").textContent=c.s;g.innerHTML="";
 var bn=$("cban");if(cc==="barber"){bn.hidden=false;bn.innerHTML='<b>[[icon:scissors]] In-shop services</b><p style="margin:6px 0 12px;color:var(--mut)">Our barber services are offered at our shop on Main Stage Road, next to Equity Bank Agent. Walk in, or message our barber on WhatsApp to confirm a time.</p><div class="acts"><a class="btn g sm" target="_blank" rel="noopener" href="https://wa.me/'+BN+'?text='+encodeURIComponent("Hi, I would like to book a barber session")+'">[[icon:chat]] WhatsApp Barber '+BNT+'</a><a class="btn o sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Main+Stage+Road+Equity+Bank+Agent">[[icon:map]] Directions</a></div>'}else{bn.hidden=true}
 c.items.forEach(function(it,i){var s=sel[cc][i],d=document.createElement("div");d.className="it"+(s?" sel":"");
-d.innerHTML='<div class="ti">'+it[2]+'</div><div class="ib"><h3>'+it[0]+'</h3><p>'+it[3]+'</p><div class="pr">'+kes(it[1])+'</div><div class="ctl"></div></div>';
+d.innerHTML='<div class="ti"><img src="assets/photos/'+(cc==="clothes"?"clothing":cc)+'.jpg" alt="'+it[0]+'" loading="lazy" decoding="async"></div><div class="ib"><h3>'+it[0]+'</h3><p>'+it[3]+'</p><div class="pr">'+kes(it[1])+'</div><div class="ctl"></div></div>';
 var ctl=d.querySelector(".ctl");
 if(!s){ctl.appendChild(btn("＋ Select","btn o sm",function(){sel[cc][i]={q:1,size:c.sizes?c.sizes[Math.floor(c.sizes.length/2)]:""};renderCat()}))}
 else{

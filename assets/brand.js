@@ -110,6 +110,43 @@
   description.textContent = "Fresh cuts, hot meals, trendy clothes & quality shoes. One stop, one hub.";
   document.title = "MUSH — Monte Urban Sports Hub";
 
+  var imageFiles = {
+    barber: "assets/photos/barber.jpg",
+    food: "assets/photos/food.jpg",
+    clothes: "assets/photos/clothing.jpg",
+    shoes: "assets/photos/shoes.jpg"
+  };
+  document.querySelectorAll(".card[data-c]").forEach(function (card) {
+    var category = card.getAttribute("data-c");
+    var frame = card.querySelector(".img");
+    if (!imageFiles[category] || !frame) return;
+    var photo = document.createElement("img");
+    photo.src = imageFiles[category];
+    photo.alt = card.querySelector("h3").textContent + " at MUSH";
+    photo.loading = "lazy";
+    photo.decoding = "async";
+    frame.replaceChildren(photo);
+  });
+  document.querySelectorAll("#gg .img").forEach(function (frame) {
+    var caption = frame.parentElement.querySelector("figcaption");
+    var card = caption && Array.prototype.find.call(
+      document.querySelectorAll(".card[data-c]"),
+      function (service) { return service.querySelector("h3").textContent === caption.textContent; }
+    );
+    if (!card) return;
+    var photo = document.createElement("img");
+    photo.src = imageFiles[card.getAttribute("data-c")];
+    photo.alt = caption.textContent + " at MUSH";
+    photo.loading = "lazy";
+    photo.decoding = "async";
+    frame.replaceChildren(photo);
+  });
+  var gallery = document.getElementById("gallery");
+  var credits = document.createElement("p");
+  credits.className = "photo-credit";
+  credits.innerHTML = 'Photos: <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>.';
+  gallery.querySelector(".wrap").appendChild(credits);
+
   var dialog = document.querySelector("#modal .dlg");
   var closeButton = document.getElementById("mx");
   var aside = document.createElement("aside");
