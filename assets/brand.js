@@ -144,7 +144,7 @@
   var gallery = document.getElementById("gallery");
   var credits = document.createElement("p");
   credits.className = "photo-credit";
-  credits.innerHTML = 'Photos: <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>.';
+  credits.innerHTML = 'Service photos: <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>. Catalog photos: <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a>.';
   gallery.querySelector(".wrap").appendChild(credits);
 
   var dialog = document.querySelector("#modal .dlg");
