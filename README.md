@@ -1,2 +1,15 @@
-# monte-urban-sports-hub
-Fresh cuts, hot meals, trendy clothes &amp; quality shoes. One stop, one hub.
+# MUSH — Monte Urban Sports Hub
+
+Fresh cuts, hot meals, trendy clothes & quality shoes. One stop, one hub.
+
+**Cut. Eat. Dress. Step Out.**
+
+## Run locally
+
+Open `index.html` in a browser, or serve this directory with any static-file server.
+
+The site includes service catalogs, ordering, customer profiles, a support assistant, and
+persistent light/dark themes. Demo accounts and orders are stored in the browser's local
+storage; this static site does not connect to a server-side account or payment system.
+
+The MUSH logo is in `assets/mush-logo.png`.
